@@ -1,18 +1,10 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+import { app } from "./firebaseConfig.js";
+
 import { getDatabase, ref, onValue, query, limitToLast } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-database.js";
 
-const firebaseConfig = {
-    apiKey: "AIzaSyAnllHMJrCX1sFnfZ06Mqkr9x-XUe9QYLw",
-    authDomain: "rastreotiemporeal-cc15c.firebaseapp.com",
-    databaseURL: "https://rastreotiemporeal-cc15c-default-rtdb.firebaseio.com",
-    projectId: "rastreotiemporeal-cc15c",
-    storageBucket: "rastreotiemporeal-cc15c.firebasestorage.app",
-    messagingSenderId: "666299329902",
-    appId: "1:666299329902:web:8c805f9c09873ab9ff257f"
-};
 
-const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+
 
 let usuarioActivo = null;
 let marcador = null;
@@ -40,24 +32,28 @@ onValue(usuariosRef, (snapshot) => {
         const data = child.val();
         const uid = child.key;
 
-        const item = document.createElement("div");
-        item.className = "usuario";
-        item.innerHTML = `${data.nombre || "Usuario"}`;
+        if (!data.rol || data.rol !== "admin") {
+            const item = document.createElement("div");
+            item.className = "usuario";
+            item.innerHTML = `${data.nombre || "Usuario"}`;
 
-        item.onclick = () => {
+            item.onclick = () => {
 
-            usuarioActivo = uid;
+                usuarioActivo = uid;
 
-            document.querySelectorAll(".usuario")
-                .forEach(u => u.classList.remove("activo"));
+                document.querySelectorAll(".usuario")
+                    .forEach(u => u.classList.remove("activo"));
 
-            item.classList.add("activo");
+                item.classList.add("activo");
 
-            seguirUsuario(uid);
+                seguirUsuario(uid);
 
-        };
+            };
 
-        usuariosDiv.appendChild(item);
+            usuariosDiv.appendChild(item);
+        }
+
+
 
     });
 

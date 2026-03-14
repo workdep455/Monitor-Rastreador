@@ -1,33 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Monitor de Rastreo</title>
-    <link href="https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.css" rel="stylesheet" />
-    <script src="https://api.mapbox.com/mapbox-gl-js/v3.10.0/mapbox-gl.js"></script>
-    <link rel="stylesheet" href="styles.css">
+    <title>Login Administrador</title>
+    <link rel="stylesheet" href="./styles/styleLogin.css">
 </head>
 
 <body>
-    <!-- <div class="flotante">
-        <h2>Ubicación en tiempo real: Wilder Chura Condori</h2>
-        <div id="datos"></div>
+
+    <div class="login">
+
+        <h2>Panel Administrador</h2>
+
+        <input id="email" placeholder="Email">
+        <input id="password" type="password" placeholder="Contraseña">
+
+        <button id="login">Iniciar sesión</button>
+
+        <p id="error"></p>
+
     </div>
-    <div id="map">
 
-    </div> -->
-    <aside>
+    <script type="module" src="./JavaScript/auth.js"></script>
 
-        <h2>Usuarios</h2>
-
-        <div id="usuarios"></div>
-
-    </aside>
-
-    <div id="map"></div>
-    <script type="module" src="restreadorApp.js"></script>
 </body>
 
 </html>
