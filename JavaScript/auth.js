@@ -6,14 +6,14 @@ import {
     onAuthStateChanged,
     signOut
 }
-from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+    from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
 
-import{
+import {
     getDatabase,
     ref,
     get,
 }
-from "https://www.gstatic.com/firebasejs/12.10.0/firebase-database.js";
+    from "https://www.gstatic.com/firebasejs/12.10.0/firebase-database.js";
 
 const auth = getAuth(app);
 const db = getDatabase(app);
@@ -23,20 +23,27 @@ const passwordInput = document.getElementById("password");
 
 const error = document.getElementById("error");
 
-document.getElementById("login").onclick = () => {
+const btnLogin = document.getElementById("login");
 
+btnLogin.onclick = () => {
+    error.innerHTML = "";
     const email = emailInput.value;
     const password = passwordInput.value;
+    emailInput.disabled = true;
+    passwordInput.disabled = true;
+    btnLogin.disabled = true;
 
     signInWithEmailAndPassword(auth, email, password)
 
         .then(async (userCredential) => {
 
+            emailInput.disabled = false;
+            passwordInput.disabled = false;
+            btnLogin.disabled = false;
             const user = userCredential.user;
             const uid = user.uid;
 
             const snapshot = await get(ref(db, "usuarios/" + uid + "/rol"));
-
             if (!snapshot.exists()) {
                 error.innerText = "Usuario sin rol asignado o sin permisos de administrador";
                 return;
@@ -50,13 +57,15 @@ document.getElementById("login").onclick = () => {
                 await signOut(auth);
                 error.innerHTML = "No tiene permisos de administrador";
             }
-
         })
 
         .catch((err) => {
             console.log(err.code);
             console.log(err.message);
             error.innerText = "Credenciales incorrectas";
+            emailInput.disabled = false;
+            passwordInput.disabled = false;
+            btnLogin. disabled = false;
 
         });
 
